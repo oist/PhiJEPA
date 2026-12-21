@@ -71,11 +71,35 @@ evaluation code obtained for the same checkpoints:
 | PhiJEPA ViT-B/16, p = 1, epoch 399 | 69.30 | 69.33 | 68.83 | 69.30 / 69.33 / 68.83 |
 | PhiJEPA ViT-L/16, 4 predictor blocks, epoch 399 | 74.67 | 74.15 | 73.62 | 74.67 / 74.15 / 73.62 |
 
-## Not verified
+## Pre-training from scratch with this code
 
-- **GPU and multi-GPU runs:** the bf16 GPU path and multi-GPU DDP training have not been run with this
-  code yet. They use the same autocast regions as the old code: the encoders in bf16, the predictor blocks
-  in fp32.
-- **Initial weights:** for the same seed, a new run starts from different initial weights than the old
-  code, because the old model also initialised modules that PhiJEPA does not use. The initial weights have
-  the same distribution.
+We pre-trained ViT-B/16 and ViT-L/16 with this code, using the same recipes as the runs reported earlier
+(README). Training ran on 4 × H100 with bf16 and DistributedDataParallel, using PyTorch 2.5.1 and CUDA 12.1.
+
+VOC linear-segmentation mIoU (best of the three learning rates; ViT-L uses lr 1e-3 at every epoch shown):
+
+| Model | Code | Epoch 50 | 150 | 200 | 250 | 300 | 350 | 399 |
+|---|---|---|---|---|---|---|---|---|
+| ViT-B/16 | earlier code | 52.65 | 63.12 | 65.79 | 69.02 | 69.46 | 69.63 | **69.33** |
+| ViT-B/16 | this code | 51.62 | 63.77 | 65.45 | 68.96 | 69.81 | 70.23 | **70.09** |
+| ViT-L/16 | earlier code | | | | 73.29 | 74.09 | 74.57 | **74.67** |
+| ViT-L/16 | this code | | | | | 73.40 | 74.19 | **74.39** |
+
+The learning curves agree within about one point at every epoch. The final results differ by +0.8 (ViT-B)
+and −0.3 (ViT-L), in opposite directions.
+
+## Reproducibility
+
+Re-running pre-training does not reproduce the reported numbers exactly:
+
+- **Initial weights.** With the same seed, this code starts from different initial weights than the earlier
+  research code, because the earlier model also initialised modules that PhiJEPA does not use. The
+  distribution of the initial weights is the same.
+- **GPU nondeterminism.** bf16 training on GPUs is not bit-wise deterministic, so two runs with identical
+  code and seed also differ.
+- **Environment.** Results also depend on the hardware and software environment, such as the GPU type and
+  count and the PyTorch and CUDA versions.
+
+Expect differences of a few tenths of a VOC mIoU point between runs. This estimate is based on one run of
+each code. Evaluating the existing checkpoints of the earlier code with this code reproduces the reported numbers exactly
+(see above).

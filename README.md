@@ -122,7 +122,13 @@ that it computes the same thing:
 - **Checkpoints:** existing checkpoints give the same features (ViT-B/16 and ViT-L/16, at 224 and 448 px).
 - **Linear segmentation:** VOC results of existing checkpoints match the earlier evaluation code.
 
-The results are summarised in [VERIFICATION.md](VERIFICATION.md).
+- **Pre-training from scratch:** VOC mIoU at epoch 399 is ViT-B/16 70.09 (earlier code: 69.33) and
+  ViT-L/16 74.39 (earlier code: 74.67).
+
+Re-running pre-training does not reproduce the numbers exactly. The initial weights differ from those of
+the earlier code even with the same seed, bf16 training on GPUs is not bit-wise deterministic, and results
+depend on the hardware and software environment. Expect differences of a few tenths of a point between
+runs. The results are summarised in [VERIFICATION.md](VERIFICATION.md).
 
 ## License
 
