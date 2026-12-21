@@ -83,10 +83,10 @@ VOC linear-segmentation mIoU (best of the three learning rates; ViT-L uses lr 1e
 | ViT-B/16 | earlier code | 52.65 | 63.12 | 65.79 | 69.02 | 69.46 | 69.63 | **69.33** |
 | ViT-B/16 | this code | 51.62 | 63.77 | 65.45 | 68.96 | 69.81 | 70.23 | **70.09** |
 | ViT-L/16 | earlier code | | | | 73.29 | 74.09 | 74.57 | **74.67** |
-| ViT-L/16 | this code | | | | | 73.40 | 74.19 | **74.39** |
+| ViT-L/16 | this code | | | | 71.80 | 73.40 | 74.19 | **74.39** |
 
-The learning curves agree within about one point at every epoch. The final results differ by +0.8 (ViT-B)
-and −0.3 (ViT-L), in opposite directions.
+The learning curves agree within about one point (ViT-L at epoch 250: 1.5 points), and the gap narrows towards
+the end of training. The final results differ by +0.8 (ViT-B) and −0.3 (ViT-L), in opposite directions.
 
 ## Reproducibility
 
