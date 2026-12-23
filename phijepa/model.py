@@ -1,5 +1,5 @@
-# Copyright (c) 2026, Okinawa Institute of Science and Technology Graduate University (OIST).
-# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026 Okinawa Institute of Science and Technology Graduate University. All rights reserved.
+# PhiJEPA Non-commercial License: non-commercial use only. See the LICENSE file.
 """PhiJEPA and Simple I-JEPA.
 
 Simple I-JEPA: a student ViT encodes a sparse random context (25% of the patches); a predictor predicts, at the

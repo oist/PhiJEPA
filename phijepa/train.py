@@ -1,5 +1,5 @@
-# Copyright (c) 2026, Okinawa Institute of Science and Technology Graduate University (OIST).
-# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026 Okinawa Institute of Science and Technology Graduate University. All rights reserved.
+# PhiJEPA Non-commercial License: non-commercial use only. See the LICENSE file.
 """Pre-training of PhiJEPA / Simple I-JEPA on ImageNet-1K.
 
     torchrun --nproc_per_node=4 -m phijepa.train --data_path /path/to/imagenet --output_dir runs/phijepa_b16

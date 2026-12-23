@@ -132,5 +132,7 @@ runs. The results are summarised in [VERIFICATION.md](VERIFICATION.md).
 
 ## License
 
-BSD 3-Clause License, Copyright (c) 2026 Okinawa Institute of Science and Technology Graduate University
-(OIST). See [LICENSE](LICENSE).
+PhiJEPA Non-commercial License, Copyright (c) 2026 Okinawa Institute of Science and Technology Graduate
+University (OIST). All rights reserved. The code may be used, modified and redistributed for non-commercial
+purposes only, under the conditions in [LICENSE](LICENSE). For commercial use rights, contact OIST
+Innovation at tls@oist.jp.

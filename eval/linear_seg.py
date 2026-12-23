@@ -1,5 +1,5 @@
-# Copyright (c) 2026, Okinawa Institute of Science and Technology Graduate University (OIST).
-# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026 Okinawa Institute of Science and Technology Graduate University. All rights reserved.
+# PhiJEPA Non-commercial License: non-commercial use only. See the LICENSE file.
 """Linear semantic segmentation with frozen patch features (PASCAL VOC 2012 or ADE20K).
 
 Protocol: images resized to 448 x 448 (bicubic); the frozen encoder's patch tokens after the final LayerNorm

@@ -1,5 +1,5 @@
-# Copyright (c) 2026, Okinawa Institute of Science and Technology Graduate University (OIST).
-# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2026 Okinawa Institute of Science and Technology Graduate University. All rights reserved.
+# PhiJEPA Non-commercial License: non-commercial use only. See the LICENSE file.
 """Position-preserving photometric corruption used by PhiJEPA (on the GPU, per image)."""
 
 import torch
