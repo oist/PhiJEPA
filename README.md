@@ -16,7 +16,10 @@ block plus scattered targets, and a light predictor. PhiJEPA adds two things to 
 
 Loss = CA3 cosine loss + λ · CA1 cosine loss on the target positions (λ = 0.5).
 
-A manuscript is in preparation.
+Paper: [PhiJEPA: Denoising Latent Predictions for Visual Representation Learning](https://arxiv.org/abs/2611.27516)
+(arXiv:2611.27516).
+
+Pre-trained weights (ViT-B/16, ViT-L/16, ViT-H/16) are on Hugging Face; see [Pre-trained models](#pre-trained-models).
 
 ## Installation
 
@@ -50,8 +53,13 @@ torchrun --nproc_per_node=4 -m phijepa.train --data_path /path/to/imagenet --out
   --blr 7.5e-5 --clip_grad 1.0 --ema 0.996 0.999 0.9999
 ```
 
-**ViT-H/16:** `--arch vit_huge_patch16 --pred_depth 4 --batch_size 128 --accum_iter 16 --clip_grad 1.0
---ema 0.996 0.999 0.9999`. The learning rate is still being tuned for this model.
+**ViT-H/16** (4 predictor blocks; the recipe of the released ViT-H/16 weights):
+
+```bash
+torchrun --nproc_per_node=4 -m phijepa.train --data_path /path/to/imagenet --output_dir runs/phijepa_h16 \
+  --arch vit_huge_patch16 --pred_depth 4 --batch_size 128 --accum_iter 16 \
+  --blr 3.75e-5 --clip_grad 1.0 --ema 0.999 0.9995 0.9999
+```
 
 **Defaults shared by all recipes:**
 
@@ -95,6 +103,41 @@ python eval/linear_seg.py --ckpt runs/phijepa_b16/checkpoint-399.pth --arch vit_
 
 `--block k` evaluates the tokens of block *k* (1-based), passed through the final LayerNorm.
 
+## Pre-trained models
+
+The weights of the models reported in the paper (epoch 399, ImageNet-1K) are on Hugging Face:
+
+| Model | Predictor blocks | VOC mIoU | ADE20K mIoU | ImageNet attentive (%) | Weights |
+|---|---|---|---|---|---|
+| PhiJEPA ViT-B/16 | 1 | 69.3 | 30.7 | 75.6 | [OIST-MLDS-Unit/phijepa-vitb16](https://huggingface.co/OIST-MLDS-Unit/phijepa-vitb16) |
+| PhiJEPA ViT-L/16 | 4 | 74.7 | 35.4 | 79.1 | [OIST-MLDS-Unit/phijepa-vitl16](https://huggingface.co/OIST-MLDS-Unit/phijepa-vitl16) |
+| PhiJEPA ViT-H/16 | 4 | 75.9 | 36.7 | 80.5 | [OIST-MLDS-Unit/phijepa-vith16](https://huggingface.co/OIST-MLDS-Unit/phijepa-vith16) |
+
+Frozen features of the last block. VOC and ADE20K: linear segmentation at 448 px (val mIoU); ImageNet:
+attentive probe (top-1). Each repository has two files:
+
+- `phijepa-<model>-encoder.pth`: the EMA teacher encoder, used for all evaluations, with the common ViT
+  parameter names;
+- `phijepa-<model>.pth`: the full model in this package's format (student encoder, EMA teacher, predictor
+  and CA1 head; no optimiser state).
+
+```python
+import torch
+from huggingface_hub import hf_hub_download
+from phijepa import load_encoder
+from phijepa.vit import VisionTransformer, ARCHS
+
+# encoder only
+path = hf_hub_download('OIST-MLDS-Unit/phijepa-vitb16', 'phijepa-vitb16-encoder.pth')
+encoder = VisionTransformer(**ARCHS['vit_base_patch16'])
+encoder.load_state_dict(torch.load(path, map_location='cpu', weights_only=True)['model'])
+encoder.eval()
+
+# or the EMA teacher of the full model
+path = hf_hub_download('OIST-MLDS-Unit/phijepa-vitb16', 'phijepa-vitb16.pth')
+encoder = load_encoder(path, 'vit_base_patch16')
+```
+
 ## Using the encoder
 
 ```python
@@ -129,6 +172,17 @@ Re-running pre-training does not reproduce the numbers exactly. The initial weig
 the earlier code even with the same seed, bf16 training on GPUs is not bit-wise deterministic, and results
 depend on the hardware and software environment. Expect differences of a few tenths of a point between
 runs. The results are summarised in [VERIFICATION.md](VERIFICATION.md).
+
+## Citation
+
+```bibtex
+@article{yamada2026phijepa,
+  title   = {{PhiJEPA}: Denoising Latent Predictions for Visual Representation Learning},
+  author  = {Yamada, Makoto and Tsai, Yao-Hung Hubert},
+  journal = {arXiv preprint arXiv:2611.27516},
+  year    = {2026}
+}
+```
 
 ## License
 
