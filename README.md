@@ -20,6 +20,7 @@ Paper: [PhiJEPA: Denoising Latent Predictions for Visual Representation Learning
 (arXiv:2611.27516).
 
 Pre-trained weights (ViT-B/16, ViT-L/16, ViT-H/16) are on Hugging Face; see [Pre-trained models](#pre-trained-models).
+This code is a rewrite of the research code used for the paper; re-training with it may give slightly different results.
 
 ## Installation
 
@@ -106,6 +107,8 @@ python eval/linear_seg.py --ckpt runs/phijepa_b16/checkpoint-399.pth --arch vit_
 ## Pre-trained models
 
 The weights of the models reported in the paper (epoch 399, ImageNet-1K) are on Hugging Face:
+
+> **Note.** This repository is a rewrite of the research code used for the paper. The released weights were trained with the original research code and converted to this package's format; with the evaluation code here they reproduce the paper's results (e.g., ViT-H/16 VOC mIoU 75.9). Pre-training from scratch with this repository gives similar but not identical results (see [Verification](#verification-against-the-earlier-research-code)).
 
 | Model | Predictor blocks | VOC mIoU | ADE20K mIoU | ImageNet attentive (%) | Weights |
 |---|---|---|---|---|---|
