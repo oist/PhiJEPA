@@ -112,9 +112,13 @@ The weights of the models reported in the paper (epoch 399, ImageNet-1K) are on 
 | PhiJEPA ViT-B/16 | 1 | 69.3 | 30.7 | 75.6 | [OIST-MLDS-Unit/phijepa-vitb16](https://huggingface.co/OIST-MLDS-Unit/phijepa-vitb16) |
 | PhiJEPA ViT-L/16 | 4 | 74.7 | 35.4 | 79.1 | [OIST-MLDS-Unit/phijepa-vitl16](https://huggingface.co/OIST-MLDS-Unit/phijepa-vitl16) |
 | PhiJEPA ViT-H/16 | 4 | 75.9 | 36.7 | 80.5 | [OIST-MLDS-Unit/phijepa-vith16](https://huggingface.co/OIST-MLDS-Unit/phijepa-vith16) |
+| I-JEPA ViT-B/16 (re-trained with the official code, 600 ep.) | -- | 61.4 | 25.4 | 73.7 | -- |
+| DSeq-JEPA ViT-B/16 (public checkpoint, 600 ep.) | -- | 63.8 | 28.3 | 75.8 | -- |
+| I-JEPA ViT-H/14 (public checkpoint, 300 ep.) | -- | 68.5 | 30.9 | 80.3 | -- |
+| DSeq-JEPA ViT-H/14 (public checkpoint) | -- | 68.9 | 32.5 | 80.6 | -- |
 
 Frozen features of the last block. VOC and ADE20K: linear segmentation at 448 px (val mIoU); ImageNet:
-attentive probe (top-1). Each repository has two files:
+attentive probe (top-1). I-JEPA and DSeq-JEPA are shown for reference: last block, evaluated with the same protocols in the paper. I-JEPA ViT-B/16 was re-trained with the official I-JEPA code and the recipe of DSeq-JEPA; the others are public ImageNet-1K checkpoints. The ViT-H/14 models use 14-pixel patches. Each repository has two files:
 
 - `phijepa-<model>-encoder.pth`: the EMA teacher encoder, used for all evaluations, with the common ViT
   parameter names;
