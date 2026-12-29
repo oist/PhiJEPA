@@ -49,9 +49,17 @@ In short: first imagine the hidden content roughly, with the noise; then clean i
 
 *Both models see the same 25% of the patches. Their predictions for the outlined hidden patches are turned into a segmentation map; the number is the fraction of hidden pixels labelled correctly.*
 
+![Webcam demo](figures/demo.gif)
+
+*Webcam demo with the ViT-L/16 model. Left: input with 75% of the patches hidden. Right: the features PhiJEPA predicts for the hidden patches, passed through a small classifier that colours the "person" region. PhiJEPA itself is pre-trained without any labels; only this classifier is trained separately, with PhiJEPA frozen, on PASCAL VOC images and their object masks (including people). Even as the pose changes, the person's shape is filled in from a few visible patches.*
+
 **Better dense features at a practical cost.** On semantic segmentation with frozen features, PhiJEPA outperforms I-JEPA and the recent DSeq-JEPA at the ViT-B/16 scale, while needing less training compute than I-JEPA.
 
 **Robustness to corrupted images.** Its features remain useful under blur, noise and colour changes, where a model trained without the corruption and the second stage degrades much more.
+
+![Webcam demo with input noise](figures/demo_noise.gif)
+
+*The same demo with strong noise added to the input. Even when the visible patches are corrupted, the person's shape is still filled in.*
 
 **Scaling.** The same objective works for larger models (ViT-L/16 and ViT-H/16). The ViT-H/16 model gives the highest VOC segmentation accuracy among the ViT-L and ViT-H checkpoints we evaluated, although iBOT ViT-L/16 remains ahead on ADE20K and on ImageNet classification with an attentive probe.
 
