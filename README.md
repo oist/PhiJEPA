@@ -21,6 +21,8 @@ Paper: [PhiJEPA: Robust Visual Representations for World Models via Denoising La
 
 The paper also shows that the pre-trained predictor can complete the occluded patch tokens of a frozen-encoder world model (DINO-WM) at planning time, on PushT and OGBench-Cube; the world-model experiments are not part of this repository.
 
+A non-technical overview is in the [blog post](docs/blog/README.md).
+
 Pre-trained weights (ViT-B/16, ViT-L/16, ViT-H/16) are on Hugging Face; see [Pre-trained models](#pre-trained-models).
 This code is a rewrite of the research code used for the paper; re-training with it may give slightly different results.
 
