@@ -28,7 +28,7 @@ PhiJEPA builds on this idea.
 
 ## Inspiration from the hippocampus
 
-The hippocampus, a brain region essential for memory, is thought to process information in stages. Two of its subregions, **CA3** and **CA1**, form a two-step pathway. In earlier work we proposed PhiNet, a learning method inspired by this pathway. PhiJEPA brings the same principle to hidden-region prediction:
+The hippocampus, a brain region essential for memory, is thought to predict the future from past information. Two of its subregions, **CA3** and **CA1**, form a two-step pathway. In earlier work we proposed PhiNet, a learning method inspired by this pathway. PhiJEPA brings the same principle to hidden-region prediction:
 
 1. **Stage 1 (CA3).** From the visible patches, the model predicts the hidden region. Its target, however, is computed from a *differently corrupted* copy of the image (for example with altered colours or blur).
 2. **Stage 2 (CA1).** A small network turns that prediction into the representation of the *clean* image.
@@ -54,6 +54,10 @@ In short: first imagine the hidden content roughly, with the noise; then clean i
 **Robustness to corrupted images.** Its features remain useful under blur, noise and colour changes, where a model trained without the corruption and the second stage degrades much more.
 
 **Scaling.** The same objective works for larger models (ViT-L/16 and ViT-H/16). The ViT-H/16 model gives the highest VOC segmentation accuracy among the ViT-L and ViT-H checkpoints we evaluated, although iBOT ViT-L/16 remains ahead on ADE20K and on ImageNet classification with an attentive probe.
+
+![Scaling to ViT-L and ViT-H](figures/scaling.png)
+
+*Larger models. Horizontal axis: pre-training compute; vertical axes, from left: segmentation accuracy on PASCAL VOC and ADE20K, ImageNet classification with an attentive probe, and VOC accuracy on noisy images. Filled stars: PhiJEPA (ViT-L and ViT-H); open markers: public checkpoints of other methods. DSeq-JEPA is drawn as a dashed line because its training compute is not reported.*
 
 ---
 
