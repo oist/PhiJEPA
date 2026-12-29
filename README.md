@@ -16,8 +16,10 @@ block plus scattered targets, and a light predictor. PhiJEPA adds two things to 
 
 Loss = CA3 cosine loss + λ · CA1 cosine loss on the target positions (λ = 0.5).
 
-Paper: [PhiJEPA: Denoising Latent Predictions for Visual Representation Learning](https://arxiv.org/abs/2611.27516)
+Paper: [PhiJEPA: Robust Visual Representations for World Models via Denoising Latent Predictions](https://arxiv.org/abs/2611.27516)
 (arXiv:2611.27516).
+
+The paper also shows that the pre-trained predictor can complete the occluded patch tokens of a frozen-encoder world model (DINO-WM) at planning time, on PushT and OGBench-Cube; the world-model experiments are not part of this repository.
 
 Pre-trained weights (ViT-B/16, ViT-L/16, ViT-H/16) are on Hugging Face; see [Pre-trained models](#pre-trained-models).
 This code is a rewrite of the research code used for the paper; re-training with it may give slightly different results.
@@ -184,8 +186,8 @@ runs. The results are summarised in [VERIFICATION.md](VERIFICATION.md).
 
 ```bibtex
 @article{yamada2026phijepa,
-  title   = {{PhiJEPA}: Denoising Latent Predictions for Visual Representation Learning},
-  author  = {Yamada, Makoto and Tsai, Yao-Hung Hubert},
+  title   = {{PhiJEPA}: Robust Visual Representations for World Models via Denoising Latent Predictions},
+  author  = {Yamada, Makoto and Rhim, Ayoub and Tsai, Yao-Hung Hubert},
   journal = {arXiv preprint arXiv:2611.27516},
   year    = {2026}
 }
